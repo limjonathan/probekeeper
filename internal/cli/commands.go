@@ -21,29 +21,6 @@ func newInitCmd() *cobra.Command {
 	}
 }
 
-func newValidateCmd() *cobra.Command {
-	return &cobra.Command{
-		Use:   "validate",
-		Short: "Lint status.yaml and incident files",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			return errNotImplemented("validate")
-		},
-	}
-}
-
-func newRunCmd() *cobra.Command {
-	var commitInterval string
-	cmd := &cobra.Command{
-		Use:   "run",
-		Short: "Execute all probes once and record results",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			return errNotImplemented("run")
-		},
-	}
-	cmd.Flags().StringVar(&commitInterval, "commit-interval", "", "batch commits every duration (e.g. 5m); empty disables committing")
-	return cmd
-}
-
 func newBuildCmd() *cobra.Command {
 	return &cobra.Command{
 		Use:   "build",

@@ -9,6 +9,8 @@ import (
 
 type TCP struct{}
 
+func init() { Register(&TCP{}) }
+
 func (t *TCP) ID() string {
 	return "tcp"
 }

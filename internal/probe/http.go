@@ -12,6 +12,8 @@ type HTTP struct {
 	Client *http.Client
 }
 
+func init() { Register(&HTTP{}) }
+
 func (h *HTTP) ID() string {
 	return "http"
 }

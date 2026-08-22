@@ -55,6 +55,15 @@ func (m *Manager) Observe(manages bool, service string, ok bool) (Action, string
 	return m.observeRecovery(service)
 }
 
+func (m *Manager) SeedFailures(service string, count int) {
+	if count <= 0 {
+		return
+	}
+	if _, tracked := m.fails[service]; !tracked {
+		m.fails[service] = count
+	}
+}
+
 func (m *Manager) loadOpenOnce(service string) {
 	if m.loaded[service] {
 		return
