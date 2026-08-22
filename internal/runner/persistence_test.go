@@ -7,6 +7,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 	"time"
@@ -101,7 +102,10 @@ func runGit(t *testing.T, dir string, args ...string) {
 func buildBinary(t *testing.T) string {
 	t.Helper()
 	bin := filepath.Join(t.TempDir(), "probekeeper")
-	cmd := exec.Command("go", "build", "-o", bin, "github.com/limjonathan/probekeeper/cmd/probekeeper") //nolint:gosec // builds the CLI under test
+	_, self, _, _ := runtime.Caller(0)
+	moduleRoot := filepath.Join(filepath.Dir(self), "..", "..")
+	cmd := exec.Command("go", "build", "-o", bin, "./cmd/probekeeper") //nolint:gosec // builds the CLI under test
+	cmd.Dir = moduleRoot
 	if out, err := cmd.CombinedOutput(); err != nil {
 		t.Fatalf("build binary: %s %v", out, err)
 	}
