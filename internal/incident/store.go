@@ -65,6 +65,10 @@ func FindOpenByService(root, service string) (*Incident, error) {
 	return nil, nil
 }
 
+func FindBySlug(root, slug string) (string, error) {
+	return findBySlug(root, slug)
+}
+
 func findBySlug(root, slug string) (string, error) {
 	dir := Dir(root)
 	exact := filepath.Join(dir, slug+".yaml")

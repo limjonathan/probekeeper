@@ -47,9 +47,6 @@ func newIncidentUpdateCmd() *cobra.Command {
 			if state == "" {
 				return errMissingState
 			}
-			if !isValidIncidentState(state) {
-				return errors.New("invalid status: " + state)
-			}
 			return updateIncident(args[0], state, body)
 		},
 	}
