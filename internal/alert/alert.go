@@ -6,7 +6,7 @@ import (
 	"sort"
 	"time"
 
-	"github.com/saitama/probekeeper/internal/config"
+	"github.com/limjonathan/probekeeper/internal/config"
 )
 
 type Severity string

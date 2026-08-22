@@ -28,7 +28,7 @@ func (h *HTTP) Check(ctx context.Context, target string, timeout time.Duration) 
 	if err != nil {
 		return nil, fmt.Errorf("building request: %w", err)
 	}
-	req.Header.Set("User-Agent", "probekeeper/0.1 (+https://github.com/saitama/probekeeper)")
+	req.Header.Set("User-Agent", "probekeeper/0.1 (+https://github.com/limjonathan/probekeeper)")
 	ctxTimeout, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
 	resp, err := client.Do(req.WithContext(ctxTimeout))

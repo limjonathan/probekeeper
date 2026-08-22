@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/saitama/probekeeper/internal/history"
-	"github.com/saitama/probekeeper/internal/incident"
+	"github.com/limjonathan/probekeeper/internal/history"
+	"github.com/limjonathan/probekeeper/internal/incident"
 )
 
 func repoWithProbes(t *testing.T) string {

@@ -4,11 +4,11 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/saitama/probekeeper/internal/config"
-	"github.com/saitama/probekeeper/internal/incident"
-	"github.com/saitama/probekeeper/internal/probe"
-	"github.com/saitama/probekeeper/internal/repo"
-	"github.com/saitama/probekeeper/internal/runner"
+	"github.com/limjonathan/probekeeper/internal/config"
+	"github.com/limjonathan/probekeeper/internal/incident"
+	"github.com/limjonathan/probekeeper/internal/probe"
+	"github.com/limjonathan/probekeeper/internal/repo"
+	"github.com/limjonathan/probekeeper/internal/runner"
 	"github.com/spf13/cobra"
 )
 

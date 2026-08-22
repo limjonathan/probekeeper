@@ -21,3 +21,8 @@
 - fix: alert transition detection raced incident creation (captured pre-cycle down-state)
 - fix: gjson JSONPath requires $-prefix stripping; expr numeric coercion for plugin vars (STATUS int, RESPONSE_TIME int64)
 - chore: coverage floor raised to 82.2% total (CI enforces >=80%)
+
+## 2026-08-22
+
+- docs: beautified README — hero section with badges, architecture diagram, incident-as-commit showcase, comparison table
+- chore: renamed Go module github.com/saitama/probekeeper -> github.com/limjonathan/probekeeper to match GitHub owner; added MIT LICENSE

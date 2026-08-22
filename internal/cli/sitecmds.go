@@ -6,9 +6,9 @@ import (
 	"os"
 	"time"
 
-	"github.com/saitama/probekeeper/internal/config"
-	"github.com/saitama/probekeeper/internal/repo"
-	"github.com/saitama/probekeeper/internal/sitegen"
+	"github.com/limjonathan/probekeeper/internal/config"
+	"github.com/limjonathan/probekeeper/internal/repo"
+	"github.com/limjonathan/probekeeper/internal/sitegen"
 	"github.com/spf13/cobra"
 )
 

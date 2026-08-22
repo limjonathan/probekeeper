@@ -21,7 +21,7 @@ jobs:
           go-version: stable
           cache: true
       - name: Install probekeeper
-        run: go install github.com/saitama/probekeeper/cmd/probekeeper@latest
+        run: go install github.com/limjonathan/probekeeper/cmd/probekeeper@latest
       - name: Probe cycle with commit-back
         env:
           SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}

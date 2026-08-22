@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/saitama/probekeeper/internal/config"
-	"github.com/saitama/probekeeper/internal/history"
+	"github.com/limjonathan/probekeeper/internal/config"
+	"github.com/limjonathan/probekeeper/internal/history"
 )
 
 func TestScaffoldCreatesAndRefusesOverwrite(t *testing.T) {

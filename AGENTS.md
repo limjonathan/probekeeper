@@ -16,8 +16,10 @@ internal/alert/        alert channel registry: slack, discord, webhook
 internal/runner/       probe cycle orchestration
 internal/sitegen/      go:embed templates -> static site, badges, api.json
 internal/gitutil/      stage/commit/push via git subprocess
+internal/repo/         status-repo root discovery (status.yaml walk-up)
 pkg/plugin/            external executable plugin contract (stdin/stdout JSON)
 examples/github-actions/  copy-paste runner workflow
+examples/plugins/      example shell probe + alert plugins
 plans/                 construction plan (blueprint)
 ```
 

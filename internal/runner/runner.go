@@ -8,13 +8,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/saitama/probekeeper/internal/alert"
-	"github.com/saitama/probekeeper/internal/cond"
-	"github.com/saitama/probekeeper/internal/config"
-	"github.com/saitama/probekeeper/internal/gitutil"
-	"github.com/saitama/probekeeper/internal/history"
-	"github.com/saitama/probekeeper/internal/incident"
-	"github.com/saitama/probekeeper/internal/probe"
+	"github.com/limjonathan/probekeeper/internal/alert"
+	"github.com/limjonathan/probekeeper/internal/cond"
+	"github.com/limjonathan/probekeeper/internal/config"
+	"github.com/limjonathan/probekeeper/internal/gitutil"
+	"github.com/limjonathan/probekeeper/internal/history"
+	"github.com/limjonathan/probekeeper/internal/incident"
+	"github.com/limjonathan/probekeeper/internal/probe"
 )
 
 type ServiceResult struct {

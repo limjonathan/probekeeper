@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/saitama/probekeeper/internal/config"
+	"github.com/limjonathan/probekeeper/internal/config"
 )
 
 //go:embed templates/*.tmpl

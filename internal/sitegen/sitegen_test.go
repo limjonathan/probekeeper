@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/saitama/probekeeper/internal/config"
-	"github.com/saitama/probekeeper/internal/history"
-	"github.com/saitama/probekeeper/internal/incident"
+	"github.com/limjonathan/probekeeper/internal/config"
+	"github.com/limjonathan/probekeeper/internal/history"
+	"github.com/limjonathan/probekeeper/internal/incident"
 )
 
 func fixture(t *testing.T) (string, *config.Config) {

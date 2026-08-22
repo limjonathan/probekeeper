@@ -6,9 +6,9 @@ import (
 	"regexp"
 	"time"
 
-	"github.com/saitama/probekeeper/internal/gitutil"
-	"github.com/saitama/probekeeper/internal/incident"
-	"github.com/saitama/probekeeper/internal/repo"
+	"github.com/limjonathan/probekeeper/internal/gitutil"
+	"github.com/limjonathan/probekeeper/internal/incident"
+	"github.com/limjonathan/probekeeper/internal/repo"
 )
 
 var slugRe = regexp.MustCompile(`^[a-z0-9][a-z0-9-]*$`)

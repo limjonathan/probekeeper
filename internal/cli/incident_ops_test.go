@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/saitama/probekeeper/internal/incident"
+	"github.com/limjonathan/probekeeper/internal/incident"
 )
 
 func scaffoldRepo(t *testing.T) string {

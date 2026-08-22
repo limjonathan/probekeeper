@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/saitama/probekeeper/internal/history"
-	"github.com/saitama/probekeeper/internal/incident"
+	"github.com/limjonathan/probekeeper/internal/history"
+	"github.com/limjonathan/probekeeper/internal/incident"
 )
 
 func TestFailureStreakCarriesAcrossRestarts(t *testing.T) {
@@ -101,7 +101,7 @@ func runGit(t *testing.T, dir string, args ...string) {
 func buildBinary(t *testing.T) string {
 	t.Helper()
 	bin := filepath.Join(t.TempDir(), "probekeeper")
-	cmd := exec.Command("go", "build", "-o", bin, "github.com/saitama/probekeeper/cmd/probekeeper")
+	cmd := exec.Command("go", "build", "-o", bin, "github.com/limjonathan/probekeeper/cmd/probekeeper")
 	if out, err := cmd.CombinedOutput(); err != nil {
 		t.Fatalf("build binary: %s %v", out, err)
 	}

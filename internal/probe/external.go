@@ -7,7 +7,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/saitama/probekeeper/pkg/plugin"
+	"github.com/limjonathan/probekeeper/pkg/plugin"
 )
 
 type External struct {

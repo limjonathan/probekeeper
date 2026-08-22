@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/saitama/probekeeper/internal/config"
+	"github.com/limjonathan/probekeeper/internal/config"
 )
 
 func writePluginScript(t *testing.T, dir, name, body string) string {
