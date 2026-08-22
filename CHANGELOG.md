@@ -35,3 +35,11 @@
 ## 2026-08-22
 
 - ci: fix lint findings surfaced by golangci-lint v2.13.1 (unused symbols, gosec file/dir permissions, G114 server timeouts, errcheck, staticcheck empty branches); tightened data-file perms to 0600/0750
+
+## 2026-08-22 (publish)
+
+- docs: beautified README (badges, architecture diagram, incident-as-commit showcase); added MIT LICENSE
+- chore: renamed module to github.com/limjonathan/probekeeper; published to github.com/limjonathan/probekeeper
+- fix: .gitignore bare "probekeeper" pattern silently excluded cmd/probekeeper from the repo — root-anchored it and committed the main package
+- fix: CLI e2e test now resolves module root via runtime.Caller walk-up instead of ambient cwd
+- ci: golangci-lint v2.13.1 pinned, installed from source to match Go 1.26 toolchain; zero lint findings
