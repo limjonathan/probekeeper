@@ -1,5 +1,5 @@
 node_modules/
-probekeeper
+/probekeeper
 site/
 repomix-output.xml
 graphify-out/
