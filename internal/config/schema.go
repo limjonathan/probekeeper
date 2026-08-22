@@ -13,6 +13,16 @@ type Config struct {
 	Alerts   []Alert  `yaml:"alerts"`
 	Incident Incident `yaml:"incident"`
 	History  History  `yaml:"history"`
+	Plugins  Plugins  `yaml:"plugins,omitempty"`
+}
+
+type Plugins struct {
+	Probes map[string]PluginDef `yaml:"probes,omitempty"`
+	Alerts map[string]PluginDef `yaml:"alerts,omitempty"`
+}
+
+type PluginDef struct {
+	Path string `yaml:"path"`
 }
 
 type Site struct {

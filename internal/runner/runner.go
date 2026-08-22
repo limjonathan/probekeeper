@@ -39,6 +39,16 @@ type Runner struct {
 }
 
 func New(root string, cfg *config.Config, stdout io.Writer) (*Runner, error) {
+	for id, def := range cfg.Plugins.Probes {
+		if err := probe.RegisterExternal(id, def.Path); err != nil {
+			return nil, fmt.Errorf("registering probe plugin: %w", err)
+		}
+	}
+	for id, def := range cfg.Plugins.Alerts {
+		if err := alert.RegisterExternal(id, def.Path); err != nil {
+			return nil, fmt.Errorf("registering alert plugin: %w", err)
+		}
+	}
 	r := &Runner{
 		root:       root,
 		cfg:        cfg,
@@ -139,12 +149,13 @@ func (r *Runner) runProbe(ctx context.Context, p config.Probe) ServiceResult {
 	} else {
 		r.changedPaths = append(r.changedPaths, path)
 	}
+	wasDown := r.isDown(p.Name)
 	action, incPath := r.observeIncidents(p, res.OK)
 	res.Action = action
 	if incPath != "" {
 		r.changedPaths = append(r.changedPaths, incPath)
 	}
-	r.dispatchAlerts(p, res.OK, action)
+	r.dispatchAlerts(p, res.OK, action, wasDown)
 	return res
 }
 
@@ -185,9 +196,8 @@ func defaultStatusCheck(vars probe.Vars) error {
 	return nil
 }
 
-func (r *Runner) dispatchAlerts(p config.Probe, ok bool, action incident.Action) {
-	wasDown := r.isDown(p.Name)
-	if ok && wasDown && (action == incident.ActionResolved || action == incident.ActionNone) {
+func (r *Runner) dispatchAlerts(p config.Probe, ok bool, action incident.Action, wasDown bool) {
+	if ok && wasDown {
 		r.sendAlerts(p, alert.Payload{
 			Service:  p.Name,
 			Title:    fmt.Sprintf("[RECOVERED] %s", p.Name),

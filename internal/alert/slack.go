@@ -15,6 +15,8 @@ type Slack struct {
 
 func (s *Slack) ID() string { return "slack" }
 
+func (s *Slack) NeedsURL() bool { return true }
+
 func (s *Slack) Send(ctx context.Context, webhookURL string, p Payload) error {
 	text := fmt.Sprintf("*%s*\n%s", p.Title, p.Body)
 	body, err := json.Marshal(map[string]string{"text": text})

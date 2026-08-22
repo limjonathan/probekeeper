@@ -16,6 +16,8 @@ const discordMaxLen = 2000
 
 func (d *Discord) ID() string { return "discord" }
 
+func (d *Discord) NeedsURL() bool { return true }
+
 func (d *Discord) Send(ctx context.Context, webhookURL string, p Payload) error {
 	content := fmt.Sprintf("**%s**\n%s", p.Title, p.Body)
 	if len(content) > discordMaxLen {
@@ -34,6 +36,8 @@ type Webhook struct {
 }
 
 func (w *Webhook) ID() string { return "webhook" }
+
+func (w *Webhook) NeedsURL() bool { return true }
 
 type webhookBody struct {
 	Service  string `json:"service"`

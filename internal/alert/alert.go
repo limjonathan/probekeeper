@@ -27,6 +27,7 @@ type Payload struct {
 
 type Sender interface {
 	ID() string
+	NeedsURL() bool
 	Send(ctx context.Context, webhookURL string, p Payload) error
 }
 
@@ -72,9 +73,12 @@ func Send(ctx context.Context, cfg config.Alert, p Payload) error {
 	if err != nil {
 		return err
 	}
-	url, err := WebhookURLEnv(cfg.WebhookEnv)
-	if err != nil {
-		return fmt.Errorf("alert %q: %w", cfg.ID, err)
+	url := ""
+	if sender.NeedsURL() {
+		url, err = WebhookURLEnv(cfg.WebhookEnv)
+		if err != nil {
+			return fmt.Errorf("alert %q: %w", cfg.ID, err)
+		}
 	}
 	if err := sender.Send(ctx, url, p); err != nil {
 		return fmt.Errorf("alert %q (%s): %w", cfg.ID, cfg.Type, err)

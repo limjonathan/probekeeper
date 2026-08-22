@@ -2,6 +2,7 @@ package config
 
 import (
 	"fmt"
+	"os"
 	"regexp"
 )
 
@@ -35,6 +36,19 @@ func Validate(cfg *Config, o *options) error {
 			return fmt.Errorf("duplicate probe name %q", p.Name)
 		}
 		seen[p.Name] = struct{}{}
+	}
+	for _, scope := range []struct {
+		kind string
+		defs map[string]PluginDef
+	}{
+		{"probe", cfg.Plugins.Probes},
+		{"alert", cfg.Plugins.Alerts},
+	} {
+		for id, def := range scope.defs {
+			if err := validatePluginDef(scope.kind, id, def); err != nil {
+				return err
+			}
+		}
 	}
 	if cfg.Incident.FailureThreshold < 1 {
 		return fmt.Errorf("incident.failure_threshold must be >= 1")
@@ -100,6 +114,19 @@ func validateEnvVarName(name string) error {
 	}
 	if !envNamePattern.MatchString(name) {
 		return fmt.Errorf("webhook_env must be an environment variable name matching ^[A-Z_][A-Z0-9_]*$, got %q — literal secrets are forbidden in status.yaml", name)
+	}
+	return nil
+}
+
+func validatePluginDef(kind, id string, def PluginDef) error {
+	if !slugPattern.MatchString(id) {
+		return fmt.Errorf("%s plugin id must be a slug, got %q", kind, id)
+	}
+	if def.Path == "" {
+		return fmt.Errorf("%s plugin %q: path is required", kind, id)
+	}
+	if _, err := os.Stat(def.Path); err != nil {
+		return fmt.Errorf("%s plugin %q: path not found: %s", kind, id, def.Path)
 	}
 	return nil
 }
