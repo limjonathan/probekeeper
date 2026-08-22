@@ -1,0 +1,42 @@
+{{template "head" .}}
+<h1>{{.Site.Title}}</h1>
+{{$overall := .Overall}}
+<div class="banner {{$overall}}">{{if eq $overall "up"}}All systems operational{{else if eq $overall "down"}}Some systems are experiencing issues{{else}}Status unknown{{end}}</div>
+
+<h2>Systems</h2>
+{{range .Services}}
+<div class="card">
+  <header>
+    <h3>{{.Name}}</h3>
+    <span class="status st-{{.Status}}">
+      {{if eq .Status "up"}}Operational{{else if eq .Status "down"}}Outage{{else}}No data{{end}}
+    </span>
+  </header>
+  {{if .Days}}
+  <div class="bars">
+    {{range .Days}}<div class="bar {{if .Samples}}{{if ge .UptimePct 99.5}}b-ok{{else}}b-fail{{end}}{{else}}b-none{{end}}" title="{{.Date}}: uptime {{printf "%.2f" .UptimePct}}%"></div>{{end}}
+  </div>
+  {{end}}
+  <div class="meta">
+    <span>90d uptime: {{printf "%.2f" .UptimePct}}%</span>
+    {{if gt .Samples 0}}<span>p95: {{.P95MS}}ms</span><span>avg: {{printf "%.0f" .AvgMS}}ms</span>{{end}}
+  </div>
+</div>
+{{end}}
+
+<h2>Incidents</h2>
+{{if not .Incidents}}
+<p class="card">No incidents on record.</p>
+{{end}}
+{{range .Incidents}}
+<div class="card incident {{if .Resolved}}resolved{{end}}">
+  <header>
+    <h3>{{.Title}}</h3>
+    <span class="status {{if .Resolved}}st-up{{else}}st-down{{end}}">{{.Status}}</span>
+  </header>
+  <ul class="timeline">
+    {{range .Updates}}<li>{{.At}} — <strong>{{.Status}}</strong> — {{.Body}}</li>{{end}}
+  </ul>
+</div>
+{{end}}
+{{template "foot" .}}

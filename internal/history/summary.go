@@ -69,6 +69,7 @@ type DayBucket struct {
 	Date      string  `json:"date"`
 	UptimePct float64 `json:"uptime_pct"`
 	AvgMS     float64 `json:"avg_ms"`
+	Samples   int     `json:"samples"`
 	OK        bool    `json:"ok"`
 }
 
@@ -94,15 +95,15 @@ func DailyBuckets(entries []Entry, days int, now time.Time) []DayBucket {
 	}
 	out := make([]DayBucket, 0, len(buckets))
 	for _, acc := range buckets {
-		b := DayBucket{Date: acc.date}
+		b := DayBucket{Date: acc.date, Samples: acc.count}
 		if acc.count > 0 {
 			b.UptimePct = float64(acc.ok) / float64(acc.count) * 100
 			b.AvgMS = float64(acc.total) / float64(acc.count)
+			b.OK = b.UptimePct >= 99.5
 		} else {
 			b.UptimePct = 100
 			b.OK = true
 		}
-		b.OK = b.UptimePct >= 99.5 || acc.count == 0
 		out = append(out, b)
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].Date < out[j].Date })
