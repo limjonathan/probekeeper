@@ -58,13 +58,14 @@ func TestIncidentOpsEndToEnd(t *testing.T) {
 		t.Fatalf("after resolve: %+v", inc)
 	}
 
-	c := newGitClient(root)
-	log, err := c.run("log", "--oneline")
+	cmd := exec.Command("git", "log", "--oneline")
+	cmd.Dir = root
+	log, err := cmd.CombinedOutput()
 	if err != nil {
 		t.Fatal(err)
 	}
 	for _, want := range []string{"incident: open", "incident: update", "incident: resolve"} {
-		if !strings.Contains(log, want) {
+		if !strings.Contains(string(log), want) {
 			t.Errorf("log missing %q:\n%s", want, log)
 		}
 	}
