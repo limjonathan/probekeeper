@@ -48,7 +48,7 @@ func newInitCmd() *cobra.Command {
 }
 
 func scaffold(dir string) (string, error) {
-	if err := os.MkdirAll(dir, 0o755); err != nil {
+	if err := os.MkdirAll(dir, 0o750); err != nil {
 		return "", fmt.Errorf("creating dir: %w", err)
 	}
 	path := dir + string(os.PathSeparator) + repo.ConfigFile
@@ -57,7 +57,7 @@ func scaffold(dir string) (string, error) {
 	} else if !os.IsNotExist(err) {
 		return "", err
 	}
-	if err := os.WriteFile(path, []byte(initTemplate), 0o644); err != nil {
+	if err := os.WriteFile(path, []byte(initTemplate), 0o600); err != nil {
 		return "", fmt.Errorf("writing %s: %w", repo.ConfigFile, err)
 	}
 	return path, nil
@@ -101,7 +101,8 @@ func newServeCmd() *cobra.Command {
 				return fmt.Errorf("no generated site found at %s — run `probekeeper build` first", siteDir)
 			}
 			fmt.Printf("serving %s at http://%s\n", siteDir, addr)
-			return http.ListenAndServe(addr, siteHandler(siteDir))
+			srv := &http.Server{Addr: addr, Handler: siteHandler(siteDir), ReadHeaderTimeout: 10 * time.Second}
+			return srv.ListenAndServe()
 		},
 	}
 	cmd.Flags().StringVar(&addr, "addr", "127.0.0.1:8080", "listen address")

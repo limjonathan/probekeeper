@@ -20,7 +20,7 @@ func Generate(root string, cfg *config.Config, outDir string, now time.Time) err
 	if err != nil {
 		return fmt.Errorf("building page data: %w", err)
 	}
-	if err := os.MkdirAll(outDir, 0o755); err != nil {
+	if err := os.MkdirAll(outDir, 0o750); err != nil {
 		return fmt.Errorf("creating site dir: %w", err)
 	}
 	tmpl, err := template.ParseFS(templateFS, "templates/*.tmpl")
@@ -34,7 +34,7 @@ func Generate(root string, cfg *config.Config, outDir string, now time.Time) err
 		return err
 	}
 	badgesDir := filepath.Join(outDir, "badges")
-	if err := os.MkdirAll(badgesDir, 0o755); err != nil {
+	if err := os.MkdirAll(badgesDir, 0o750); err != nil {
 		return fmt.Errorf("creating badges dir: %w", err)
 	}
 	overall := data.Overall()
@@ -70,7 +70,7 @@ type StatusAPI struct {
 }
 
 func writeStatusJSON(path string, data *PageData) error {
-	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(path), 0o750); err != nil {
 		return err
 	}
 	api := StatusAPI{
@@ -84,10 +84,10 @@ func writeStatusJSON(path string, data *PageData) error {
 	if err != nil {
 		return err
 	}
-	return os.WriteFile(path, append(payload, '\n'), 0o644)
+	return os.WriteFile(path, append(payload, '\n'), 0o600)
 }
 
 func writeBadge(path, label, status string) error {
 	svg := renderBadge(label, statusValue(ServiceView{Status: status, UptimePct: 100}), badgeColor(status))
-	return os.WriteFile(path, []byte(svg), 0o644)
+	return os.WriteFile(path, []byte(svg), 0o600)
 }

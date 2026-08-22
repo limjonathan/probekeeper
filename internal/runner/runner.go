@@ -144,7 +144,7 @@ func (r *Runner) runProbe(ctx context.Context, p config.Probe) ServiceResult {
 	path, err := history.Append(r.root, p.Name, entry)
 	if err != nil {
 		if r.stdout != nil {
-			fmt.Fprintf(r.stdout, "warn: %v\n", err)
+			_, _ = fmt.Fprintf(r.stdout, "warn: %v\n", err)
 		}
 	} else {
 		r.changedPaths = append(r.changedPaths, path)
@@ -155,7 +155,7 @@ func (r *Runner) runProbe(ctx context.Context, p config.Probe) ServiceResult {
 	if incPath != "" {
 		r.changedPaths = append(r.changedPaths, incPath)
 	}
-	r.dispatchAlerts(p, res.OK, action, wasDown)
+	r.dispatchAlerts(p, res.OK, wasDown)
 	return res
 }
 
@@ -168,7 +168,7 @@ func (r *Runner) observeIncidents(p config.Probe, ok bool) (incident.Action, str
 	action, path, err := r.mgr.Observe(p.ManagesIncidents, p.Name, ok)
 	if err != nil {
 		if r.stdout != nil {
-			fmt.Fprintf(r.stdout, "warn: incident management: %v\n", err)
+			_, _ = fmt.Fprintf(r.stdout, "warn: incident management: %v\n", err)
 		}
 		return incident.ActionNone, ""
 	}
@@ -196,7 +196,7 @@ func defaultStatusCheck(vars probe.Vars) error {
 	return nil
 }
 
-func (r *Runner) dispatchAlerts(p config.Probe, ok bool, action incident.Action, wasDown bool) {
+func (r *Runner) dispatchAlerts(p config.Probe, ok bool, wasDown bool) {
 	if ok && wasDown {
 		r.sendAlerts(p, alert.Payload{
 			Service:  p.Name,
@@ -238,7 +238,7 @@ func (r *Runner) sendAlerts(p config.Probe, payload alert.Payload) {
 		}
 		ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
 		if err := alert.Send(ctx, cfg, payload); err != nil && r.stdout != nil {
-			fmt.Fprintf(r.stdout, "warn: %v\n", err)
+			_, _ = fmt.Fprintf(r.stdout, "warn: %v\n", err)
 		}
 		cancel()
 	}
@@ -273,7 +273,7 @@ func (r *Runner) Commit(message string) error {
 	}
 	r.changedPaths = nil
 	if hash != "" && r.stdout != nil {
-		fmt.Fprintf(r.stdout, "committed %s — %s\n", hash, message)
+		_, _ = fmt.Fprintf(r.stdout, "committed %s — %s\n", hash, message)
 	}
 	return nil
 }

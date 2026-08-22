@@ -8,7 +8,6 @@ import (
 )
 
 var (
-	errMissingSlug  = errors.New("incident slug is required")
 	errMissingBody  = errors.New("incident body is required")
 	errMissingState = errors.New("status is required (investigating|identified|monitoring)")
 )

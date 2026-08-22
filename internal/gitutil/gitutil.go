@@ -22,7 +22,7 @@ func (c *Client) WithAuthor(name, email string) *Client {
 }
 
 func (c *Client) run(args ...string) (string, error) {
-	cmd := exec.Command("git", args...)
+	cmd := exec.Command("git", args...) //nolint:gosec // thin wrapper around git by design
 	cmd.Dir = c.dir
 	var stdout, stderr bytes.Buffer
 	cmd.Stdout = &stdout

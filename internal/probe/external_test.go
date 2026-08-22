@@ -12,8 +12,9 @@ func TestExternalCheckCoercesVars(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "p.sh")
 	script := "#!/bin/sh\necho '{\"ok\":true,\"vars\":{\"STATUS\":201,\"RESPONSE_TIME\":12.0,\"CUSTOM\":3.5,\"WHOLE\":9.0,\"TEXT\":\"x\"}}'\n"
-	if err := os.WriteFile(path, []byte(script), 0o755); err != nil {
-		t.Fatal(err)
+	werr := os.WriteFile(path, []byte(script), 0o755) //nolint:gosec // scripts must be executable
+	if werr != nil {
+		t.Fatal(werr)
 	}
 	if err := RegisterExternal("ext-probe", path); err != nil {
 		t.Fatal(err)
@@ -44,10 +45,13 @@ func TestExternalCheckCoercesVars(t *testing.T) {
 func TestExternalCheckFailureResult(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "fail.sh")
-	if err := os.WriteFile(path, []byte("#!/bin/sh\necho '{\"ok\":false}'\n"), 0o755); err != nil {
+	werr := os.WriteFile(path, []byte("#!/bin/sh\necho '{\"ok\":false}'\n"), 0o755) //nolint:gosec // script must be executable
+	if werr != nil {
+		t.Fatal(werr)
+	}
+	if err := RegisterExternal("ext-fail", path); err != nil {
 		t.Fatal(err)
 	}
-	RegisterExternal("ext-fail", path)
 	p, _ := Get("ext-fail")
 	_, err := p.Check(context.Background(), "t", time.Second)
 	if err == nil || err.Error() != "check failed" {

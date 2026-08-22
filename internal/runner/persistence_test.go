@@ -91,7 +91,7 @@ func TestCLIEndToEndThreeInvocationsOpenIncident(t *testing.T) {
 
 func runGit(t *testing.T, dir string, args ...string) {
 	t.Helper()
-	cmd := exec.Command("git", args...)
+	cmd := exec.Command("git", args...) //nolint:gosec // test fixture runs git against temp repo
 	cmd.Dir = dir
 	if out, err := cmd.CombinedOutput(); err != nil {
 		t.Fatalf("git %v: %s", args, out)
@@ -101,7 +101,7 @@ func runGit(t *testing.T, dir string, args ...string) {
 func buildBinary(t *testing.T) string {
 	t.Helper()
 	bin := filepath.Join(t.TempDir(), "probekeeper")
-	cmd := exec.Command("go", "build", "-o", bin, "github.com/limjonathan/probekeeper/cmd/probekeeper")
+	cmd := exec.Command("go", "build", "-o", bin, "github.com/limjonathan/probekeeper/cmd/probekeeper") //nolint:gosec // builds the CLI under test
 	if out, err := cmd.CombinedOutput(); err != nil {
 		t.Fatalf("build binary: %s %v", out, err)
 	}
@@ -110,7 +110,7 @@ func buildBinary(t *testing.T) string {
 
 func runBin(t *testing.T, bin, dir string) string {
 	t.Helper()
-	cmd := exec.Command(bin, "run")
+	cmd := exec.Command(bin, "run") //nolint:gosec // executes freshly built test binary
 	cmd.Dir = dir
 	out, err := cmd.CombinedOutput()
 	if err != nil {

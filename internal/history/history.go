@@ -20,11 +20,11 @@ type Entry struct {
 
 func Append(root, service string, e Entry) (string, error) {
 	dir := ServiceDir(root, service)
-	if err := os.MkdirAll(dir, 0o755); err != nil {
+	if err := os.MkdirAll(dir, 0o750); err != nil {
 		return "", fmt.Errorf("creating history dir: %w", err)
 	}
 	path := DayPath(root, service, e.TS)
-	f, err := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644)
+	f, err := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o600)
 	if err != nil {
 		return "", fmt.Errorf("opening history file: %w", err)
 	}

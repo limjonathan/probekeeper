@@ -4,12 +4,6 @@ import (
 	"fmt"
 )
 
-type badgeInput struct {
-	Label string
-	Value string
-	Color string
-}
-
 func badgeColor(status string) string {
 	switch status {
 	case StatusUp:

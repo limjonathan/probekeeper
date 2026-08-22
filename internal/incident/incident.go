@@ -59,14 +59,14 @@ type Incident struct {
 }
 
 func Save(path string, inc *Incident) error {
-	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(path), 0o750); err != nil {
 		return fmt.Errorf("creating incidents dir: %w", err)
 	}
 	data, err := yaml.Marshal(inc)
 	if err != nil {
 		return fmt.Errorf("marshaling incident: %w", err)
 	}
-	if err := os.WriteFile(path, data, 0o644); err != nil {
+	if err := os.WriteFile(path, data, 0o600); err != nil {
 		return fmt.Errorf("writing incident: %w", err)
 	}
 	inc.File = path

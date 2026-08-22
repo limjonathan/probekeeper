@@ -26,3 +26,8 @@
 
 - docs: beautified README — hero section with badges, architecture diagram, incident-as-commit showcase, comparison table
 - chore: renamed Go module github.com/saitama/probekeeper -> github.com/limjonathan/probekeeper to match GitHub owner; added MIT LICENSE
+
+## 2026-08-22 (lint hardening)
+
+- fix: resolve all golangci-lint v2.13.1 findings — gosec file/dir permission tightening (0750/0600), errcheck coverage, unused symbols removed, http.Server with ReadHeaderTimeout, intentional subprocess nolints documented
+- ci: pin golangci-lint v2.13.1 and install from source in CI so the linter matches the Go 1.26 toolchain

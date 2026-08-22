@@ -11,21 +11,10 @@ import (
 	"time"
 )
 
-const probeScript = `#!/bin/sh
-cat > /dev/stdin >/dev/null 2>&1 || true
-read -r SPEC
-TARGET=$(printf '%s' "$SPEC" | grep -o '"target":"[^"]*"' | head -1)
-if [ "$TARGET" = '"target":"fail"' ]; then
-  echo '{"ok":false,"error":"simulated failure"}'
-  exit 0
-fi
-echo "{\"ok\":true,\"vars\":{\"STATUS\":200,\"RESPONSE_TIME\":12,\"BODY\":\"hi\"}}"
-`
-
 func writeScript(t *testing.T, dir, name, body string) string {
 	t.Helper()
 	path := filepath.Join(dir, name)
-	if err := os.WriteFile(path, []byte(body), 0o755); err != nil {
+	if err := os.WriteFile(path, []byte(body), 0o755); err != nil { //nolint:gosec // scripts must be executable
 		t.Fatal(err)
 	}
 	return path

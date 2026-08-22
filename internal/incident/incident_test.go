@@ -216,10 +216,8 @@ func TestFSMFailureResetsRecoveryStreak(t *testing.T) {
 	if _, p, _ := m.Observe(true, "api", false); p == "" {
 		t.Fatal("expected open")
 	}
-	if _, _, _ = m.Observe(true, "api", true); true {
-	}
-	if _, _, _ = m.Observe(true, "api", false); true {
-	}
+	_, _, _ = m.Observe(true, "api", true)
+	_, _, _ = m.Observe(true, "api", false)
 	action, path, err := m.Observe(true, "api", true)
 	if err != nil {
 		t.Fatal(err)
@@ -306,7 +304,7 @@ func TestFindOpenByServiceAcrossRestarts(t *testing.T) {
 	root := t.TempDir()
 	m := NewManager(root, 1, 99)
 	m.now = func() time.Time { return base }
-	m.Observe(true, "api", false)
+	_, _, _ = m.Observe(true, "api", false)
 	found, err := FindOpenByService(root, "api")
 	if err != nil {
 		t.Fatal(err)

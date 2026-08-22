@@ -22,9 +22,8 @@ func init() {
 }
 
 type received struct {
-	mu       sync.Mutex
-	bodies   []string
-	statuses []int
+	mu     sync.Mutex
+	bodies []string
 }
 
 func (r *received) handler(w http.ResponseWriter, req *http.Request) {
@@ -140,7 +139,7 @@ func TestWebhookServerErrorPropagates(t *testing.T) {
 }
 
 func TestWebhookURLRequiresSetEnv(t *testing.T) {
-	os.Unsetenv("DEFINITELY_UNSET_XYZ")
+	_ = os.Unsetenv("DEFINITELY_UNSET_XYZ")
 	if _, err := WebhookURLEnv("DEFINITELY_UNSET_XYZ"); err == nil {
 		t.Fatal("unset env must error")
 	}

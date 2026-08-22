@@ -134,7 +134,7 @@ func TestTCPCheckSuccessAndRefusal(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer l.Close()
+	defer func() { _ = l.Close() }()
 	go func() {
 		for {
 			c, e := l.Accept()

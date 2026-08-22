@@ -275,7 +275,7 @@ func initRepo(t *testing.T, dir string) {
 
 func gitOutput(t *testing.T, dir string, args ...string) string {
 	t.Helper()
-	cmd := exec.Command("git", args...)
+	cmd := exec.Command("git", args...) //nolint:gosec // test fixture runs git in temp repo
 	cmd.Dir = dir
 	out, err := cmd.CombinedOutput()
 	if err != nil {

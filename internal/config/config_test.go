@@ -98,7 +98,7 @@ func TestLoadRejectsUnknownFields(t *testing.T) {
 }
 
 func TestLoadMissingEnvVarFails(t *testing.T) {
-	os.Unsetenv("API_URL")
+	_ = os.Unsetenv("API_URL")
 	_, err := Load(writeFile(t, validYAML))
 	if err == nil {
 		t.Fatal("expected error for missing env var, got nil")

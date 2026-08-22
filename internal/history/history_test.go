@@ -59,7 +59,7 @@ func TestReadMissingServiceReturnsEmpty(t *testing.T) {
 func TestReadIgnoresNonJSONLFiles(t *testing.T) {
 	root := t.TempDir()
 	dir := ServiceDir(root, "api")
-	_ = os.MkdirAll(dir, 0o755)
+	_ = os.MkdirAll(dir, 0o750)
 	_ = os.WriteFile(filepath.Join(dir, "README.md"), []byte("hi"), 0o600)
 	_ = os.WriteFile(filepath.Join(dir, "2026-08-22.jsonl"), []byte(`{"ts":"2026-08-22T10:00:00Z","service":"api","ok":true,"latency_ms":1}`), 0o600)
 	entries, err := ReadService(root, "api")
@@ -74,7 +74,7 @@ func TestReadIgnoresNonJSONLFiles(t *testing.T) {
 func TestReadMalformedLineFails(t *testing.T) {
 	root := t.TempDir()
 	dir := ServiceDir(root, "api")
-	_ = os.MkdirAll(dir, 0o755)
+	_ = os.MkdirAll(dir, 0o750)
 	_ = os.WriteFile(filepath.Join(dir, "2026-08-22.jsonl"), []byte("{not json}\n"), 0o600)
 	if _, err := ReadService(root, "api"); err == nil {
 		t.Fatal("expected malformed line error")
@@ -93,7 +93,7 @@ func TestErrorEntryOmitsErrorWhenEmpty(t *testing.T) {
 	line := `{"ts":"2026-08-22T10:00:00Z","service":"a","ok":false,"latency_ms":0,"error":"timeout"}`
 	root := t.TempDir()
 	dir := filepath.Join(root, "history", "a")
-	_ = os.MkdirAll(dir, 0o755)
+	_ = os.MkdirAll(dir, 0o750)
 	p := filepath.Join(dir, "2026-08-22.jsonl")
 	_ = os.WriteFile(p, []byte(line), 0o600)
 	entries, err := ReadService(root, "a")

@@ -50,7 +50,7 @@ func decode(data []byte) (*Config, error) {
 		return nil, err
 	}
 	cfg.applyDefaults()
-	if err := cfg.expandEnv(os.Getenv); err != nil {
+	if err := cfg.expandEnv(); err != nil {
 		return nil, err
 	}
 	return cfg, nil
@@ -66,7 +66,7 @@ func (c *Config) applyDefaults() {
 	}
 }
 
-func (c *Config) expandEnv(lookup func(string) string) error {
+func (c *Config) expandEnv() error {
 	resolve := func(key string) (string, bool) {
 		v, ok := os.LookupEnv(key)
 		return v, ok && v != ""

@@ -15,7 +15,7 @@ import (
 func writePluginScript(t *testing.T, dir, name, body string) string {
 	t.Helper()
 	path := filepath.Join(dir, name)
-	if err := os.WriteFile(path, []byte(body), 0o755); err != nil {
+	if err := os.WriteFile(path, []byte(body), 0o755); err != nil { //nolint:gosec // plugin scripts must be executable
 		t.Fatal(err)
 	}
 	return path
