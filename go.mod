@@ -1,6 +1,6 @@
 module github.com/limjonathan/probekeeper
 
-go 1.26.6
+go 1.26
 
 require (
 	github.com/expr-lang/expr v1.17.8 // indirect
