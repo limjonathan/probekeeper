@@ -31,3 +31,7 @@
 
 - fix: resolve all golangci-lint v2.13.1 findings — gosec file/dir permission tightening (0750/0600), errcheck coverage, unused symbols removed, http.Server with ReadHeaderTimeout, intentional subprocess nolints documented
 - ci: pin golangci-lint v2.13.1 and install from source in CI so the linter matches the Go 1.26 toolchain
+
+## 2026-08-22
+
+- ci: fix lint findings surfaced by golangci-lint v2.13.1 (unused symbols, gosec file/dir permissions, G114 server timeouts, errcheck, staticcheck empty branches); tightened data-file perms to 0600/0750
