@@ -1,0 +1,33 @@
+name: probekeeper
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GH_PAT }}
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: true
+      - name: Install probekeeper
+        run: go install github.com/saitama/probekeeper/cmd/probekeeper@latest
+      - name: Probe cycle with commit-back
+        env:
+          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+        run: |
+          git config user.name "probekeeper[bot]"
+          git config user.email "probekeeper@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GH_PAT}@github.com/${GITHUB_REPOSITORY}.git"
+          probekeeper run --commit --push

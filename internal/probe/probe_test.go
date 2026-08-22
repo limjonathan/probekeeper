@@ -25,8 +25,23 @@ func TestRegistryGetAndIDs(t *testing.T) {
 		t.Fatal("unknown type must error")
 	}
 	ids := IDs()
-	if len(ids) < 2 || ids[0] != "http" || ids[1] != "tcp" {
-		t.Errorf("IDs = %v, want sorted [http tcp ...]", ids)
+	hasHTTP, hasTCP := false, false
+	for _, id := range ids {
+		switch id {
+		case "http":
+			hasHTTP = true
+		case "tcp":
+			hasTCP = true
+		}
+	}
+	if len(ids) < 2 || !hasHTTP || !hasTCP {
+		t.Errorf("IDs must include http and tcp, got %v", ids)
+	}
+	for i := 1; i < len(ids); i++ {
+		if ids[i-1] > ids[i] {
+			t.Errorf("IDs not sorted: %v", ids)
+			break
+		}
 	}
 }
 

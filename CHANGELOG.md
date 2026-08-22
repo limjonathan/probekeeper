@@ -12,3 +12,12 @@
 - feat: runner cycle orchestrating probes->conditions->history->incidents->alerts (S6)
 - feat: gitutil commit-back incl. offline push test (S7)
 - fix: incident FSM streaks now persist across CLI invocations by seeding from committed history
+
+## 2026-08-22 (S10-S12)
+
+- feat: site generation (S10) — embedded zero-JS templates (status grid, 90-day bars, incident timelines), shields-compatible SVG badges, api/status.json; build/serve/init commands
+- feat: plugin protocol (S11) — external probe/alert executables over stdin/stdout JSON; NeedsURL capability on senders; config plugins section w/ path validation; example shell plugins; CONTRIBUTING.md
+- feat: packaging (S12) — goreleaser config (linux/darwin/windows amd64+arm64), distroless Dockerfile, GitHub Actions runner workflow template, README with quickstart + comparison table
+- fix: alert transition detection raced incident creation (captured pre-cycle down-state)
+- fix: gjson JSONPath requires $-prefix stripping; expr numeric coercion for plugin vars (STATUS int, RESPONSE_TIME int64)
+- chore: coverage floor raised to 82.2% total (CI enforces >=80%)

@@ -65,10 +65,10 @@ func (f *fixture) setStatus(code int32) {
 func newFixture(t *testing.T, status int32) *fixture {
 	t.Helper()
 	f := &fixture{
-		root:        t.TempDir(),
-		receiver:    &hook{},
-		status:      &atomic.Int32{},
-		clock:       time.Date(2026, 8, 22, 10, 0, 0, 0, time.UTC),
+		root:     t.TempDir(),
+		receiver: &hook{},
+		status:   &atomic.Int32{},
+		clock:    time.Date(2026, 8, 22, 10, 0, 0, 0, time.UTC),
 	}
 	f.status.Store(status)
 	f.upstream = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
