@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: true
+      - name: Build
+        run: go build ./...
+      - name: Vet
+        run: go vet ./...
+      - name: Lint
+        uses: golangci/golangci-lint-action@v6
+        with:
+          args: --timeout 3m
+      - name: Test with coverage
+        run: go test ./... -race -covermode=atomic -coverprofile=coverage.out -coverpkg=./... 
+      - name: Enforce coverage floor
+        run: |
+          total=$(go tool cover -func=coverage.out | awk '/^total:/ {print substr($3, 1, length($3)-1)}')
+          echo "coverage: ${total}%"
+          awk -v t="$total" 'BEGIN { exit (t+0 >= 80.0) ? 0 : 1 }' || {
+            echo "::error::coverage ${total}% is below the 80% floor"
+            exit 1
+          }

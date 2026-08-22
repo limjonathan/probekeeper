@@ -1,0 +1,17 @@
+version: "2"
+
+run:
+  timeout: 3m
+
+linters:
+  default: standard
+  enable:
+    - gosec
+    - misspell
+    - unconvert
+    - unparam
+    - copyloopvar
+  settings:
+    gosec:
+      excludes:
+        - G304
